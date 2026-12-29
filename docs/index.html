@@ -308,9 +308,18 @@
       box-shadow: 0 6px 18px rgba(15,92,110,0.14);
     }
     .brand-icon {
-      width: 38px; height: 38px; border-radius: 12px;
+      width: 58px; height: 38px; border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 6px 8px;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 14px; color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
     .brand-btn small { font-size: 11px; color: var(--muted); font-weight: 500; }
     .brand-btn.active small { color: var(--primary); opacity: 0.85; }
@@ -1153,11 +1162,20 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checks)); } catch (_) {}
     }
 
+    const BRAND_LOGOS = {
+      samsung: 'logos/samsung.svg',
+      xiaomi: 'logos/xiaomi.svg',
+      motorola: 'logos/motorola.svg',
+      pixel: 'logos/google.svg',
+      realme: 'logos/oppo.svg',
+      outros: 'logos/android.svg'
+    };
+
     function renderPicker() {
       const el = document.getElementById('brandPicker');
       el.innerHTML = BRANDS.map(b => `
         <button class="brand-btn ${b.id === activeBrand ? 'active' : ''}" data-brand="${b.id}">
-          <span class="brand-icon" style="background:${b.color};">${b.abbr}</span>
+          <span class="brand-icon"><img src="${BRAND_LOGOS[b.id]}" alt="Logo ${b.name}" /></span>
           <span>${b.name}</span>
           <small>${b.sub}</small>
         </button>
@@ -1179,7 +1197,7 @@
       document.getElementById('guideHeader').innerHTML = `
         <div>
           <h2>
-            <span class="brand-icon" style="background:${brand.color};width:34px;height:34px;border-radius:10px;font-size:13px;">${brand.abbr}</span>
+            <span class="brand-icon" style="width:52px;height:36px;padding:5px 7px;border-radius:10px;"><img src="${BRAND_LOGOS[brand.id]}" alt="Logo ${brand.name}" /></span>
             ${brand.title}
           </h2>
           <p>${brand.desc}</p>
