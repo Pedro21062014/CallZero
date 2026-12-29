@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CallZero</string>
+    <string name="notification_channel_name">Chamadas Bloqueadas</string>
+    <string name="notification_channel_desc">Notificações discretas quando uma chamada é bloqueada pelo CallZero</string>
+</resources>
