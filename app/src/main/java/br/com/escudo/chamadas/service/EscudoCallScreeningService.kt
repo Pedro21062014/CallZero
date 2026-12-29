@@ -43,8 +43,11 @@ class EscudoCallScreeningService : CallScreeningService() {
             rawNumber.isNullOrBlank()
 
         val digits = rawNumber?.filter { it.isDigit() }.orEmpty()
-        val recentCount = if (config.allowRepeatedCalls && digits.isNotEmpty()) {
-            app.prefs.recordIncomingCallTimestamp(digits)
+        val trackingKey = if (!isRestrictedOrPrivate && rawNumber != null && digits.isNotEmpty()) {
+            CallEvaluator.normalizeBrazilNational(rawNumber, digits)
+        } else digits
+        val recentCount = if (config.allowRepeatedCalls && !isRestrictedOrPrivate && trackingKey.isNotEmpty()) {
+            app.prefs.recordIncomingCallTimestamp(trackingKey)
         } else 1
 
         val isContact = if (!isRestrictedOrPrivate && rawNumber != null) {
@@ -61,14 +64,20 @@ class EscudoCallScreeningService : CallScreeningService() {
 
         if (result.shouldBlock) {
             val responseBuilder = CallResponse.Builder()
-                .setDisallowCall(true)
-                .setSkipCallLog(config.skipSystemCallLog)
-                .setSkipNotification(config.skipSystemNotification)
-
             if (config.blockAction == BlockAction.REJECT) {
-                responseBuilder.setRejectCall(true)
+                responseBuilder
+                    .setDisallowCall(true)
+                    .setRejectCall(true)
+                    .setSkipCallLog(config.skipSystemCallLog)
+                    .setSkipNotification(config.skipSystemNotification)
             } else {
-                responseBuilder.setSilenceCall(true)
+                // SILENCE mode: let the call exist silently without blocking/rejecting it
+                responseBuilder
+                    .setDisallowCall(false)
+                    .setRejectCall(false)
+                    .setSilenceCall(true)
+                    .setSkipCallLog(false)
+                    .setSkipNotification(config.skipSystemNotification)
             }
 
             respondToCall(callDetails, responseBuilder.build())

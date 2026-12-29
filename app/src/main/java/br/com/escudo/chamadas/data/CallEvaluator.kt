@@ -249,24 +249,48 @@ object CallEvaluator {
     }
 
     private fun findMatchedRule(raw: String, digits: String, national: String, rules: Set<String>): String? {
+        val rawClean = raw.filter { it.isDigit() || it == '+' }
+        val isExplicitIntl = (rawClean.startsWith("+") && !rawClean.startsWith("+55")) ||
+            (digits.startsWith("00") && digits.length > 5 && !digits.startsWith("0055"))
+
         for (rule in rules) {
             val clean = rule.trim()
             if (clean.isEmpty()) continue
+            val ruleStartsWithPlus = clean.startsWith("+")
+
             if (clean.contains('*') || clean.contains('?')) {
-                val pattern = Regex(
-                    "^" + clean.filter { it.isDigit() || it == '*' || it == '?' || it == '+' }
-                        .replace("+", "\\+")
-                        .replace("*", ".*")
-                        .replace("?", ".") + "$"
-                )
-                if (pattern.matches(raw.filter { it.isDigit() || it == '+' }) ||
-                    pattern.matches(digits) ||
-                    pattern.matches(national)
-                ) return clean
+                val patternStr = clean.filter { it.isDigit() || it == '*' || it == '?' || it == '+' }
+                    .replace("+", "\\+")
+                    .replace("*", ".*")
+                    .replace("?", ".")
+                val pattern = Regex("^$patternStr$")
+                val matched = if (ruleStartsWithPlus) {
+                    pattern.matches(rawClean)
+                } else {
+                    pattern.matches(rawClean) || pattern.matches(digits) || pattern.matches(national)
+                }
+                if (matched) return clean
             } else {
                 val rDigits = clean.filter { it.isDigit() }
                 if (rDigits.isEmpty()) continue
-                if (digits == rDigits || national == rDigits || digits.startsWith(rDigits) || national.startsWith(rDigits)) {
+
+                if (ruleStartsWithPlus && !clean.startsWith("+55")) {
+                    // Explicit international rule (e.g. +1, +351): never match Brazilian national numbers like DDD 11
+                    if (isExplicitIntl) {
+                        val intlDigits = if (rawClean.startsWith("+")) digits else digits.removePrefix("00")
+                        if (intlDigits.startsWith(rDigits)) return clean
+                    }
+                    continue
+                }
+
+                val rNational = normalizeBrazilNational(clean, rDigits)
+                if (
+                    digits == rDigits ||
+                    national == rDigits ||
+                    national == rNational ||
+                    digits.startsWith(rDigits) ||
+                    national.startsWith(rNational)
+                ) {
                     return clean
                 }
             }
