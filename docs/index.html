@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CallZero — Manual de Instalação por Celular</title>
+  <meta name="description" content="Guia completo e ilustrado para instalar e ativar o CallZero no Samsung, Xiaomi, Motorola, Google Pixel, Realme e outros celulares Android." />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --surface-2: #edf2f5;
+      --border: #dde5eb;
+      --text: #0f172a;
+      --muted: #526071;
+      --primary: #0f5c6e;
+      --primary-2: #14b8a6;
+      --primary-soft: #d5eff5;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 22px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1217;
+        --surface: #131c24;
+        --surface-2: #1b2731;
+        --border: #263542;
+        --text: #edf2f7;
+        --muted: #9eb0c0;
+        --primary: #4fd1c5;
+        --primary-2: #14b8a6;
+        --primary-soft: #123a44;
+        --danger: #f87171;
+        --danger-soft: #441919;
+        --success: #34d399;
+        --success-soft: #113a2d;
+        --amber: #fbbf24;
+        --amber-soft: #403010;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b3b49 0%, #0f5c6e 55%, #14b8a6 100%);
+      color: #ffffff;
+      padding: 40px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -60px -10%;
+      height: 100px;
+      background: var(--bg);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-lockup img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+      border: 2px solid rgba(255,255,255,0.28);
+    }
+    .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12.5px; opacity: 0.85; }
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 12.5px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .version-pill .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52,211,153,0.3);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .hero p.lead {
+      font-size: 16px;
+      opacity: 0.92;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-white {
+      background: #ffffff;
+      color: #0b3b49;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+    }
+    .btn-glass {
+      background: rgba(255,255,255,0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .hero-badges {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    .hero-badges span { display: inline-flex; align-items: center; gap: 6px; }
+
+    .hero-phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .hero-phone {
+      width: 224px;
+      background: #0d161d;
+      border-radius: 34px;
+      padding: 10px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.38);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .hero-screen {
+      background: #f4f7f9;
+      color: #0f172a;
+      border-radius: 25px;
+      overflow: hidden;
+      padding: 14px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .notch {
+      width: 60px; height: 6px; border-radius: 99px;
+      background: #cbd5e1; margin: 0 auto 4px;
+    }
+    .mini-shield-card {
+      background: linear-gradient(135deg, #0f5c6e, #1b7e94);
+      border-radius: 16px;
+      padding: 13px 12px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mini-shield-card img { width: 34px; height: 34px; border-radius: 9px; }
+    .mini-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .mini-stat {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 9px;
+    }
+    .mini-stat b { font-size: 16px; display: block; color: #0f172a; }
+    .mini-stat small { font-size: 10.5px; color: #64748b; }
+    .mini-rule {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 10px;
+      display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600;
+    }
+    .mini-sw {
+      width: 28px; height: 16px; border-radius: 99px; background: #0f5c6e;
+      display: flex; justify-content: flex-end; align-items: center; padding: 2px;
+    }
+    .mini-sw::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+
+    /* Main content */
+    main { padding: 24px 0 64px; position: relative; z-index: 2; }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+
+    /* Quick 3-step overview */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+    .ov-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+    .ov-num {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: var(--primary-soft); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; flex-shrink: 0;
+    }
+    .ov-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .ov-card p { font-size: 13px; color: var(--muted); }
+
+    /* Brand tabs */
+    .brand-picker {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .brand-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .brand-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .brand-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 6px 18px rgba(15,92,110,0.14);
+    }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; color: #fff;
+    }
+    .brand-btn small { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .brand-btn.active small { color: var(--primary); opacity: 0.85; }
+
+    /* Progress bar */
+    .guide-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .guide-header h2 { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .guide-header p { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+    .progress-wrap { min-width: 210px; }
+    .progress-meta {
+      display: flex; justify-content: space-between;
+      font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      transition: width 0.25s ease;
+      width: 0%;
+    }
+
+    /* Step cards */
+    .steps-list { display: flex; flex-direction: column; gap: 16px; }
+    .step-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .step-card.done { border-color: var(--success); }
+    .step-badge-row {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .step-num {
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 12px; font-weight: 700;
+    }
+    .step-tag {
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); color: var(--muted);
+      font-size: 11.5px; font-weight: 600;
+    }
+    .step-tag.warn { background: var(--amber-soft); color: var(--amber); }
+    .step-tag.ok { background: var(--success-soft); color: var(--success); }
+    .step-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .step-card p { font-size: 14.5px; color: var(--muted); margin-bottom: 12px; }
+    .menu-path {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .menu-path .sep { color: var(--muted); font-weight: 400; }
+    .step-tip {
+      font-size: 13px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .check-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 14px; border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .check-btn:hover { border-color: var(--primary); }
+    .step-card.done .check-btn {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* Realistic phone mockup inside each step */
+    .phone-mock-wrap { display: flex; justify-content: center; }
+    .phone-mock {
+      width: 242px;
+      background: #101820;
+      border-radius: 30px;
+      padding: 8px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22);
+      border: 1.5px solid rgba(255,255,255,0.14);
+    }
+    .pm-screen {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 22px;
+      padding: 11px 11px 13px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+    .pm-bar {
+      display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: #334155;
+      padding: 0 2px;
+    }
+    .pm-header {
+      font-size: 13.5px; font-weight: 800; color: #0f172a;
+      padding: 2px 2px 4px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .pm-row {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pm-row.hl {
+      border: 2px solid #0f5c6e;
+      background: #e6f6fa;
+      box-shadow: 0 0 0 3px rgba(15,92,110,0.12);
+    }
+    .pm-row.hl-red {
+      border: 2px solid #dc2626;
+      background: #fef2f2;
+    }
+    .pm-row-title { font-weight: 700; font-size: 11.5px; color: #0f172a; line-height: 1.25; }
+    .pm-row-sub { font-size: 10px; color: #64748b; margin-top: 1px; }
+    .pm-toggle {
+      width: 32px; height: 18px; border-radius: 99px;
+      padding: 2px; display: flex; align-items: center; flex-shrink: 0;
+    }
+    .pm-toggle.on { background: #0f5c6e; justify-content: flex-end; }
+    .pm-toggle.off { background: #cbd5e1; justify-content: flex-start; }
+    .pm-toggle::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+    .pm-radio {
+      width: 15px; height: 15px; border-radius: 50%;
+      border: 2px solid #94a3b8; flex-shrink: 0;
+    }
+    .pm-radio.on { border-color: #0f5c6e; background: radial-gradient(circle, #0f5c6e 48%, transparent 52%); }
+    .pm-btn {
+      background: #0f5c6e; color: #fff; font-weight: 700; font-size: 11px;
+      text-align: center; padding: 8px; border-radius: 10px; margin-top: auto;
+    }
+    .pm-btn.ghost { background: #e2e8f0; color: #0f172a; }
+    .pm-alert {
+      background: #fef3c7; border: 1px solid #f59e0b55; color: #92400e;
+      border-radius: 11px; padding: 8px 9px; font-size: 10.5px; line-height: 1.35;
+    }
+    .pm-app-pill {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pm-app-pill img { width: 24px; height: 24px; border-radius: 6px; }
+    .pm-chip {
+      display: inline-block; background: #0f5c6e; color: #fff;
+      font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 99px;
+    }
+
+    /* FAQ */
+    .faq-section { margin-top: 44px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+    }
+    details.faq-item summary {
+      font-weight: 700; font-size: 15px; cursor: pointer;
+      list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    details.faq-item summary::after {
+      content: "+"; font-size: 20px; color: var(--primary); font-weight: 600;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.6;
+    }
+
+    /* iPhone note */
+    .ios-note {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex; gap: 16px; align-items: flex-start;
+      box-shadow: var(--shadow);
+    }
+    .ios-icon {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: var(--surface-2); color: var(--text);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 22px;
+    }
+    .ios-note h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .ios-note p { font-size: 13.8px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-phone-wrap { display: none; }
+      .brand-picker { grid-template-columns: repeat(3, 1fr); }
+      .overview-grid { grid-template-columns: 1fr; }
+      .step-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .brand-picker { grid-template-columns: repeat(2, 1fr); }
+      .cta-row .btn { width: 100%; }
+      .step-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand-lockup">
+          <img src="logo.jpg" alt="Logo do CallZero" />
+          <div>
+            <div class="brand-name">CallZero</div>
+            <div class="brand-sub">Bloqueador inteligente e open-source</div>
+          </div>
+        </div>
+        <div class="version-pill">
+          <span class="dot"></span>
+          Versão v1.0.1 • Android 8.0+
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1>Manual de instalação<br/>para cada celular</h1>
+          <p class="lead">
+            Escolha a marca do seu Android abaixo e siga o passo a passo ilustrado para instalar o <strong>CallZero</strong>, liberar as permissões com segurança e começar a bloquear DDDs, DDI e chamadas desconhecidas.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-white" href="https://github.com/Pedro21062014/CallZero/releases/download/v1.0.1/CallZero-v1.0.1.apk">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+              Baixar CallZero v1.0.1 (.apk)
+            </a>
+            <a class="btn btn-glass" href="https://github.com/Pedro21062014/CallZero" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              Ver código no GitHub
+            </a>
+          </div>
+          <div class="hero-badges">
+            <span>✓ 100% gratuito e sem anúncios</span>
+            <span>✓ 100% offline (privacidade total)</span>
+            <span>✓ Contatos sempre protegidos</span>
+          </div>
+        </div>
+
+        <div class="hero-phone-wrap" aria-hidden="true">
+          <div class="hero-phone">
+            <div class="hero-screen">
+              <div class="notch"></div>
+              <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#475569;">
+                <span>15:02</span><span>5G 100%</span>
+              </div>
+              <div class="mini-shield-card">
+                <img src="logo.jpg" alt="" />
+                <div>
+                  <div style="font-size:13px;font-weight:800;">CallZero</div>
+                  <div style="font-size:10.5px;opacity:.9;">Proteção Ativa</div>
+                </div>
+              </div>
+              <div class="mini-stat-row">
+                <div class="mini-stat"><b>12</b><small>Bloq. hoje</small></div>
+                <div class="mini-stat"><b>5</b><small>DDDs ativos</small></div>
+              </div>
+              <div class="mini-rule"><span>Desconhecidos</span><span class="mini-sw"></span></div>
+              <div class="mini-rule"><span>Internacionais</span><span class="mini-sw"></span></div>
+              <div class="mini-rule"><span>0303 / Spam</span><span class="mini-sw"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quick 3-step summary -->
+    <div class="overview-grid">
+      <div class="ov-card">
+        <div class="ov-num">1</div>
+        <div>
+          <h3>Baixe o APK</h3>
+          <p>Toque no botão de download acima e salve o <strong>CallZero-v1.0.1.apk</strong> (~16 MB).</p>
+        </div>
+      </div>
+      <div class="ov-card">
+        <div class="ov-num">2</div>
+        <div>
+          <h3>Permita instalar</h3>
+          <p>Autorize “Instalar apps desconhecidos” no seu navegador ou gerenciador de arquivos.</p>
+        </div>
+      </div>
+      <div class="ov-card">
+        <div class="ov-num">3</div>
+        <div>
+          <h3>Ative o filtro padrão</h3>
+          <p>Defina o <strong>CallZero</strong> como app de filtro de chamadas e libere os contatos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand selector -->
+    <h2 class="section-title">Escolha a marca do seu celular</h2>
+    <p class="section-desc">Os nomes dos menus mudam de acordo com o fabricante. Clique no seu para ver o passo a passo exato.</p>
+
+    <div class="brand-picker" id="brandPicker"></div>
+
+    <!-- Dynamic guide -->
+    <div class="guide-header" id="guideHeader"></div>
+    <div class="steps-list" id="stepsList"></div>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <h2 class="section-title">Dúvidas frequentes e soluções rápidas</h2>
+      <p class="section-desc">Se aparecer algum aviso diferente durante a instalação, confira abaixo:</p>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>O Google Play Protect mostrou “App não reconhecido” ou “Pode ser nocivo”</summary>
+          <p>Isso acontece com praticamente todo aplicativo instalado fora da Play Store por meio de arquivo APK. Como o <strong>CallZero</strong> é open-source e 100% offline, toque em <strong>Mais detalhes</strong> e depois em <strong>Instalar assim mesmo</strong>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>O botão para permitir a permissão de Contatos ou Filtro está bloqueado (“Configuração restrita”)</summary>
+          <p>No Android 13, 14, 15 e 16, o sistema bloqueia permissões sensíveis para apps instalados via APK até você liberar manualmente: vá em <strong>Configurações → Apps → CallZero → Menu (⋮ no canto superior direito) → Permitir configurações restritas</strong>. Depois volte ao app e ative normalmente.</p>
+        </details>
+        <details class="faq-item">
+          <summary>O CallZero vai bloquear alguém da minha agenda?</summary>
+          <p><strong>Não!</strong> Desde que a permissão de <strong>Contatos</strong> esteja ativada e a opção <strong>“Sempre proteger contatos”</strong> esteja ligada (já vem ligada por padrão), pessoas salvas na sua agenda nunca são bloqueadas — mesmo se o DDD delas estiver na lista de bloqueio. Números de emergência (190, 192, 193, 199, 180, 181, 911, 112) também são sempre permitidos.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Posso bloquear apenas um número específico?</summary>
+          <p>Sim! Abra o <strong>CallZero</strong>, vá em <strong>Regras → Prefixos</strong> e digite o número exato (ex.: <code>11987654321</code>), um prefixo (ex.: <code>0303</code>) ou um padrão com curinga (ex.: <code>1199*</code>).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como saber se o bloqueio está funcionando sem esperar spam?</summary>
+          <p>Na tela inicial do <strong>CallZero</strong>, toque em <strong>Testar número</strong>. Você pode digitar qualquer número (ex.: <code>+1 555-0199</code>, <code>03031234567</code> ou <code>011987654321</code>) e simular como contato ou desconhecido para ver na hora o resultado e qual regra foi acionada.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como atualizar o app quando sair uma versão nova?</summary>
+          <p>Basta baixar o novo APK nas <a href="https://github.com/Pedro21062014/CallZero/releases" target="_blank" rel="noopener">Releases do GitHub</a> e instalar por cima da versão atual. Todas as suas regras, Lista Branca e histórico continuam salvos.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- iPhone honest note -->
+    <div class="ios-note">
+      <div class="ios-icon"></div>
+      <div>
+        <h3>E para iPhone (iOS)?</h3>
+        <p>
+          O arquivo <code>.apk</code> é exclusivo para Android, e a Apple não permite bloquear chamadas por perfil de configuração (<code>.mobileconfig</code>). No iPhone, para silenciar desconhecidos nativamente, vá em <strong>Ajustes → Apps → Telefone → Silenciar Desconhecidos</strong> (mantém contatos e chamadas recentes tocando).
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>CallZero</strong> v1.0.1 • Código aberto no <a href="https://github.com/Pedro21062014/CallZero" target="_blank" rel="noopener">GitHub</a></p>
+      <p style="margin-top:4px;">Criado por <strong>Pedro Berbis Freire</strong> • 100% offline e gratuito</p>
+    </div>
+  </footer>
+
+  <script>
+    const BRANDS = [
+      {
+        id: 'samsung',
+        name: 'Samsung',
+        sub: 'One UI',
+        color: '#1428a0',
+        abbr: 'S',
+        title: 'Samsung (Galaxy • One UI 5 / 6 / 7)',
+        desc: 'Inclui dica importante sobre o Bloqueador Automático (Auto Blocker) da Samsung e otimização de bateria.',
+        steps: [
+          {
+            badge: 'Passo 1',
+            tag: 'One UI',
+            title: 'Desative o Bloqueador Automático (se estiver ativo)',
+            text: 'Nos Galaxy mais recentes, o Bloqueador Automático impede instalar qualquer arquivo APK fora da Play Store ou Galaxy Store.',
+            path: ['Config.', 'Segurança e privacidade', 'Bloqueador automático', 'Desativar'],
+            tip: 'Depois de instalar o CallZero, você pode ativar o Bloqueador Automático de volta normalmente.',
+            mock: `
+              <div class="pm-header">‹ Segurança e privacidade</div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">Bloqueador automático</div><div class="pm-row-sub">Desative temporariamente para instalar o APK</div></div>
+                <div class="pm-toggle off"></div>
+              </div>
+              <div class="pm-row">
+                <div><div class="pm-row-title">Segurança do aparelho</div><div class="pm-row-sub">Protegido</div></div>
+              </div>
+              <div class="pm-alert">Dica: se a opção nem aparecer ou já estiver desligada, pule direto para o Passo 2.</div>
+            `
+          },
+          {
+            badge: 'Passo 2',
+            tag: 'Instalação',
+            title: 'Instale o CallZero-v1.0.1.apk',
+            text: 'Toque no arquivo baixado na barra de notificações ou no app Meus Arquivos → Downloads.',
+            path: ['Meus Arquivos', 'Downloads', 'CallZero-v1.0.1.apk', 'Instalar'],
+            mock: `
+              <div class="pm-header">‹ Downloads</div>
+              <div class="pm-row hl">
+                <div class="pm-app-pill">
+                  <img src="logo.jpg" alt="" />
+                  <div><div class="pm-row-title">CallZero-v1.0.1.apk</div><div class="pm-row-sub">15,8 MB • Agora</div></div>
+                </div>
+              </div>
+              <div class="pm-row">
+                <div><div class="pm-row-title">Instalar apps desconhecidos</div><div class="pm-row-sub">Permitir desta fonte</div></div>
+                <div class="pm-toggle on"></div>
+              </div>
+              <div class="pm-btn">Instalar</div>
+            `
+          },
+          {
+            badge: 'Passo 3',
+            tag: 'Essencial',
+            tagType: 'ok',
+            title: 'Defina o CallZero como filtro padrão de chamadas',
+            text: 'Abra o CallZero e toque em “Ativar agora”. Se preferir configurar manualmente, use o caminho abaixo:',
+            path: ['Config.', 'Aplicativos', 'Escolher apps padrão', 'App de filtro de chamadas', 'CallZero'],
+            mock: `
+              <div class="pm-header">‹ App de ID de chamada e spam</div>
+              <div class="pm-row hl">
+                <div class="pm-app-pill">
+                  <img src="logo.jpg" alt="" />
+                  <div><div class="pm-row-title">CallZero</div><div class="pm-row-sub">Filtro ativo em tempo real</div></div>
+                </div>
+                <div class="pm-radio on"></div>
+              </div>
+              <div class="pm-row">
+                <div><div class="pm-row-title">Nenhum</div></div>
+                <div class="pm-radio"></div>
+              </div>
+              <div class="pm-btn">Definir como padrão</div>
+            `
+          },
+          {
+            badge: 'Passo 4',
+            tag: 'Recomendado',
+            title: 'Libere Contatos e coloque a bateria em “Não restrito”',
+            text: 'Isso garante que seus contatos nunca sejam bloqueados e que a One UI não feche o CallZero em segundo plano.',
+            path: ['Config.', 'Aplicativos', 'CallZero', 'Bateria', 'Não restrito'],
+            mock: `
+              <div class="pm-header">‹ Bateria • CallZero</div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">Não restrito</div><div class="pm-row-sub">Recomendado para filtrar 24h</div></div>
+                <div class="pm-radio on"></div>
+              </div>
+              <div class="pm-row">
+                <div><div class="pm-row-title">Otimizado</div></div>
+                <div class="pm-radio"></div>
+              </div>
+              <div class="pm-row">
+                <div><div class="pm-row-title">Restrito</div></div>
+                <div class="pm-radio"></div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'xiaomi',
+        name: 'Xiaomi',
+        sub: 'Redmi / POCO',
+        color: '#ff6900',
+        abbr: 'Mi',
+        title: 'Xiaomi, Redmi e POCO (HyperOS / MIUI)',
+        desc: 'Inclui os passos extras do HyperOS/MIUI (contagem de 10 segundos, Início automático e Sem restrições).',
+        steps: [
+          {
+            badge: 'Passo 1',
+            tag: 'HyperOS / MIUI',
+            tagType: 'warn',
+            title: 'Autorize “Instalar apps desconhecidos” (espere 10s)',
+            text: 'Ao abrir o APK pelo Chrome ou Gerenciador de Arquivos, a Xiaomi mostra um aviso de segurança com contagem regressiva.',
+            path: ['Config.', 'Apps', 'Permissões', 'Acesso especial', 'Instalar apps desconhecidos'],
+            tip: 'Marque “Estou ciente dos possíveis riscos”, aguarde os 10 segundos e toque em OK.',
+            mock: `
+              <div class="pm-header">⚠ Atenção</div>
+              <div class="pm-alert">Instalar apps de fontes desconhecidas pode expor seu aparelho. Confirme que você confia no arquivo.</div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">☑ Estou ciente dos riscos</div></div>
+              </div>
+              <div class="pm-btn ghost">OK (aguarde 10s → toque em OK)</div>
+            `
+          },
+          {
+            badge: 'Passo 2',
+            tag: 'Instalação',
+            title: 'Toque em Instalar e ignore o aviso de verificação',
+            text: 'Depois que a instalação terminar, o HyperOS pode abrir uma tela de verificação — basta tocar em Abrir.',
+            path: ['Gerenciador de Arquivos', 'Downloads', 'CallZero-v1.0.1.apk', 'Instalar'],
+            mock: `
+              <div class="pm-header">‹ Instalador Xiaomi</div>
+              <div class="pm-row hl">
+                <div class="pm-app-pill">
+                  <img src="logo.jpg" alt="" />
+                  <div><div class="pm-row-title">CallZero</div><div class="pm-row-sub">Versão 1.0.1 • Instalado</div></div>
+                </div>
+                <span class="pm-chip">OK</span>
+              </div>
+              <div class="pm-btn">Abrir CallZero</div>
+            `
+          },
+          {
+            badge: 'Passo 3',
+            tag: 'Essencial',
+            tagType: 'ok',
+            title: 'Ative o CallZero como app padrão de filtro',
+            text: 'Toque em “Ativar agora” no card inicial do CallZero ou siga manualmente:',
+            path: ['Config.', 'Apps', 'Gerenciar apps', '⋮ → Apps padrão', 'Identif. de chamada e spam', 'CallZero'],
+            mock: `
+              <div class="pm-header">‹ Identificador e spam</div>
+              <div class="pm-row hl">
+                <div class="pm-app-pill">
+                  <img src="logo.jpg" alt="" />
+                  <div><div class="pm-row-title">CallZero</div><div class="pm-row-sub">Padrão selecionado</div></div>
+                </div>
+                <div class="pm-radio on"></div>
+              </div>
+              <div class="pm-row">
+                <div><div class="pm-row-title">Telefone do Google</div></div>
+                <div class="pm-radio"></div>
+              </div>
+            `
+          },
+          {
+            badge: 'Passo 4',
+            tag: 'Muito importante',
+            tagType: 'warn',
+            title: 'Ative “Início automático” e Bateria “Sem restrições”',
+            text: 'A Xiaomi costuma encerrar apps em segundo plano. Ativar essas duas opções garante que o bloqueio nunca pare.',
+            path: ['Config.', 'Apps', 'CallZero', 'Início automático + Economia de bateria → Sem restrições'],
+            mock: `
+              <div class="pm-header">‹ CallZero • Info do app</div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">Início automático em 2º plano</div><div class="pm-row-sub">Mantém o filtro sempre pronto</div></div>
+                <div class="pm-toggle on"></div>
+              </div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">Economia de bateria</div><div class="pm-row-sub">Sem restrições</div></div>
+                <span class="pm-chip">Ativo</span>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'motorola',
+        name: 'Motorola',
+        sub: 'MyUX / Hello UI',
+        color: '#0066b2',
+        abbr: 'M',
+        title: 'Motorola (Moto G / Edge • MyUX / Hello UI)',
+        desc: 'Interface limpa e bem parecida com Android puro. Instalação rápida em 3 passos.',
+        steps: [
+          {
+            badge: 'Passo 1',
+            tag: 'Instalação',
+            title: 'Permita instalar pelo Chrome / Files',
+            text: 'Baixe o APK e toque nele. Quando o Android pedir permissão, ative “Permitir desta fonte”.',
+            path: ['Files', 'Downloads', 'CallZero-v1.0.1.apk', 'Configurações → Permitir desta fonte'],
+            mock: `
+              <div class="pm-header">‹ Instalar apps desconhecidos</div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">Permitir desta fonte</div><div class="pm-row-sub">Chrome / Files do Google</div></div>
+                <div class="pm-toggle on"></div>
+              </div>
+              <div class="pm-btn">Voltar e Instalar</div>
+            `
+          },
+          {
+            badge: 'Passo 2',
+            tag: 'Essencial',
+            tagType: 'ok',
+            title: 'Defina como App de filtro de chamadas padrão',
+            text: 'No CallZero, toque em “Ativar agora” e escolha o CallZero na janela do sistema.',
+            path: ['Configurar', 'Apps', 'Apps padrão', 'App de ID de chamada e spam', 'CallZero'],
+            mock: `
+              <div class="pm-header">‹ Definir como padrão?</div>
+              <div class="pm-row hl">
+                <div class="pm-app-pill">
+                  <img src="logo.jpg" alt="" />
+                  <div><div class="pm-row-title">CallZero</div><div class="pm-row-sub">ID de chamada e spam</div></div>
+                </div>
+                <div class="pm-radio on"></div>
+              </div>
+              <div class="pm-btn">Definir como padrão</div>
+            `
+          },
+          {
+            badge: 'Passo 3',
+            tag: 'Recomendado',
+            title: 'Conceda Contatos e ajuste a bateria',
+            text: 'Libere a permissão de Contatos (para proteger sua agenda) e deixe a bateria em “Irrestrito”.',
+            path: ['Configurar', 'Apps', 'CallZero', 'Uso da bateria', 'Irrestrito'],
+            mock: `
+              <div class="pm-header">‹ Permissões • CallZero</div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">Contatos</div><div class="pm-row-sub">Permitido</div></div>
+                <div class="pm-toggle on"></div>
+              </div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">Notificações</div><div class="pm-row-sub">Permitido</div></div>
+                <div class="pm-toggle on"></div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'pixel',
+        name: 'Google Pixel',
+        sub: 'Android Puro',
+        color: '#0f9d58',
+        abbr: 'G',
+        title: 'Google Pixel e Android Puro (Android 13 / 14 / 15 / 16)',
+        desc: 'Inclui como liberar “Configurações restritas” se o Android bloquear a permissão de contatos.',
+        steps: [
+          {
+            badge: 'Passo 1',
+            tag: 'Instalação',
+            title: 'Instale o CallZero-v1.0.1.apk',
+            text: 'Abra o arquivo pelo Chrome ou Files do Google, permita a fonte e toque em Instalar.',
+            path: ['Files', 'Downloads', 'CallZero-v1.0.1.apk', 'Instalar'],
+            mock: `
+              <div class="pm-header">‹ CallZero</div>
+              <div class="pm-row hl">
+                <div class="pm-app-pill">
+                  <img src="logo.jpg" alt="" />
+                  <div><div class="pm-row-title">CallZero v1.0.1</div><div class="pm-row-sub">Pronto para instalar</div></div>
+                </div>
+              </div>
+              <div class="pm-btn">Instalar</div>
+            `
+          },
+          {
+            badge: 'Passo 2',
+            tag: 'Se bloquear',
+            tagType: 'warn',
+            title: 'Libere “Configurações restritas” (Android 13+)',
+            text: 'Se alguma permissão aparecer cinza ou bloqueada, abra os detalhes do app e libere no menu de três pontos.',
+            path: ['Configurações', 'Apps', 'CallZero', '⋮ (topo direito)', 'Permitir configurações restritas'],
+            mock: `
+              <div class="pm-header">‹ Informações do app &nbsp;&nbsp; ⋮</div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">Permitir configurações restritas</div><div class="pm-row-sub">Menu ⋮ no canto superior</div></div>
+                <span class="pm-chip">Toque</span>
+              </div>
+              <div class="pm-alert">Confirme com sua digital ou senha da tela.</div>
+            `
+          },
+          {
+            badge: 'Passo 3',
+            tag: 'Essencial',
+            tagType: 'ok',
+            title: 'Ative o filtro padrão e a permissão de Contatos',
+            text: 'Abra o CallZero, toque em “Ativar agora” e depois em “Ativar” ao lado de Acesso aos contatos.',
+            path: ['Configurações', 'Apps', 'Apps padrão', 'App de ID de chamada e spam', 'CallZero'],
+            mock: `
+              <div class="pm-header">‹ Apps padrão</div>
+              <div class="pm-row hl">
+                <div class="pm-app-pill">
+                  <img src="logo.jpg" alt="" />
+                  <div><div class="pm-row-title">ID de chamada e spam</div><div class="pm-row-sub">CallZero</div></div>
+                </div>
+                <span class="pm-chip">Ativo</span>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'realme',
+        name: 'Realme / OPPO',
+        sub: 'ColorOS',
+        color: '#c49b00',
+        abbr: 'R',
+        title: 'Realme, OPPO e OnePlus (Realme UI / ColorOS / OxygenOS)',
+        desc: 'Guia adaptado para os menus de permissão e gestão de bateria do ColorOS.',
+        steps: [
+          {
+            badge: 'Passo 1',
+            tag: 'Instalação',
+            title: 'Autorize fontes desconhecidas e instale',
+            text: 'Toque no APK baixado e ative “Permitir desta fonte”. Se aparecer verificação de segurança, prossiga normalmente.',
+            path: ['Meus Arquivos', 'Downloads', 'CallZero-v1.0.1.apk', 'Permitir desta fonte', 'Instalar'],
+            mock: `
+              <div class="pm-header">‹ Fontes desconhecidas</div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">Permitir deste app</div><div class="pm-row-sub">Chrome / Meus Arquivos</div></div>
+                <div class="pm-toggle on"></div>
+              </div>
+              <div class="pm-btn">Instalar CallZero</div>
+            `
+          },
+          {
+            badge: 'Passo 2',
+            tag: 'Essencial',
+            tagType: 'ok',
+            title: 'Escolha o CallZero como filtro padrão',
+            text: 'Abra o CallZero e toque em “Ativar agora” — ou vá pelas configurações de apps padrão.',
+            path: ['Configurações', 'Apps', 'Apps padrão', 'App de identificação e spam', 'CallZero'],
+            mock: `
+              <div class="pm-header">‹ Identificação e spam</div>
+              <div class="pm-row hl">
+                <div class="pm-app-pill">
+                  <img src="logo.jpg" alt="" />
+                  <div><div class="pm-row-title">CallZero</div><div class="pm-row-sub">Selecionado</div></div>
+                </div>
+                <div class="pm-radio on"></div>
+              </div>
+            `
+          },
+          {
+            badge: 'Passo 3',
+            tag: 'Recomendado',
+            title: 'Permita atividade em segundo plano',
+            text: 'Desative a restrição de bateria para o CallZero continuar filtrando chamadas mesmo com a tela apagada.',
+            path: ['Configurações', 'Apps', 'CallZero', 'Uso de bateria', 'Permitir atividade em 2º plano'],
+            mock: `
+              <div class="pm-header">‹ Uso de bateria</div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">Permitir em 2º plano</div><div class="pm-row-sub">Recomendado</div></div>
+                <div class="pm-toggle on"></div>
+              </div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">Permitir inicialização automática</div></div>
+                <div class="pm-toggle on"></div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'outros',
+        name: 'Outros',
+        sub: 'ASUS / LG / TCL',
+        color: '#0f5c6e',
+        abbr: '⋮',
+        title: 'ASUS, LG, TCL, Multilaser, Infinix e outros Android 8.0+',
+        desc: 'Guia universal que funciona em qualquer aparelho Android compatível com API 26 ou superior.',
+        steps: [
+          {
+            badge: 'Passo 1',
+            tag: 'Universal',
+            title: 'Baixe e instale o arquivo APK',
+            text: 'Abra o arquivo CallZero-v1.0.1.apk no gerenciador de arquivos e conceda permissão para instalar apps desconhecidos.',
+            path: ['Downloads', 'CallZero-v1.0.1.apk', 'Permitir desta fonte', 'Instalar'],
+            mock: `
+              <div class="pm-header">‹ Downloads</div>
+              <div class="pm-row hl">
+                <div class="pm-app-pill">
+                  <img src="logo.jpg" alt="" />
+                  <div><div class="pm-row-title">CallZero-v1.0.1.apk</div><div class="pm-row-sub">Android 8.0+</div></div>
+                </div>
+              </div>
+              <div class="pm-btn">Instalar</div>
+            `
+          },
+          {
+            badge: 'Passo 2',
+            tag: 'Essencial',
+            tagType: 'ok',
+            title: 'Ative o CallZero e permita os Contatos',
+            text: 'Dentro do CallZero, basta seguir o checklist no topo da tela inicial: Papel de filtro padrão, Contatos e Notificações.',
+            path: ['CallZero', 'Ativar agora', 'Permitir Contatos', 'Pronto!'],
+            mock: `
+              <div class="pm-header">‹ Checklist do CallZero</div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">✓ Filtro padrão ativo</div></div>
+              </div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">✓ Contatos protegidos</div></div>
+              </div>
+              <div class="pm-row hl">
+                <div><div class="pm-row-title">✓ Notificações discretas</div></div>
+              </div>
+            `
+          }
+        ]
+      }
+    ];
+
+    let activeBrand = 'samsung';
+    const STORAGE_KEY = 'callzero_manual_checks_v1';
+    let checks = {};
+    try { checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) {}
+
+    function saveChecks() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checks)); } catch (_) {}
+    }
+
+    function renderPicker() {
+      const el = document.getElementById('brandPicker');
+      el.innerHTML = BRANDS.map(b => `
+        <button class="brand-btn ${b.id === activeBrand ? 'active' : ''}" data-brand="${b.id}">
+          <span class="brand-icon" style="background:${b.color};">${b.abbr}</span>
+          <span>${b.name}</span>
+          <small>${b.sub}</small>
+        </button>
+      `).join('');
+      el.querySelectorAll('.brand-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeBrand = btn.dataset.brand;
+          renderPicker();
+          renderGuide();
+        });
+      });
+    }
+
+    function renderGuide() {
+      const brand = BRANDS.find(b => b.id === activeBrand);
+      const doneCount = brand.steps.filter((_, i) => checks[`${brand.id}_${i}`]).length;
+      const pct = Math.round((doneCount / brand.steps.length) * 100);
+
+      document.getElementById('guideHeader').innerHTML = `
+        <div>
+          <h2>
+            <span class="brand-icon" style="background:${brand.color};width:34px;height:34px;border-radius:10px;font-size:13px;">${brand.abbr}</span>
+            ${brand.title}
+          </h2>
+          <p>${brand.desc}</p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Progresso</span>
+            <span>${doneCount}/${brand.steps.length} concluídos (${pct}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+
+      const list = document.getElementById('stepsList');
+      list.innerHTML = brand.steps.map((s, i) => {
+        const key = `${brand.id}_${i}`;
+        const isDone = !!checks[key];
+        const pathHtml = s.path.map((p, idx) =>
+          `${idx > 0 ? '<span class="sep">›</span>' : ''}<span>${p}</span>`
+        ).join('');
+        const tagCls = s.tagType ? `step-tag ${s.tagType}` : 'step-tag';
+        return `
+          <article class="step-card ${isDone ? 'done' : ''}">
+            <div>
+              <div class="step-badge-row">
+                <span class="step-num">${s.badge}</span>
+                <span class="${tagCls}">${s.tag}</span>
+              </div>
+              <h3>${s.title}</h3>
+              <p>${s.text}</p>
+              <div class="menu-path">${pathHtml}</div>
+              ${s.tip ? `<div class="step-tip"><span>💡</span><span>${s.tip}</span></div>` : ''}
+              <button class="check-btn" data-key="${key}">
+                ${isDone ? '✓ Passo concluído' : '○ Marcar como feito'}
+              </button>
+            </div>
+            <div class="phone-mock-wrap">
+              <div class="phone-mock">
+                <div class="pm-screen">
+                  <div class="pm-bar"><span>15:02</span><span>5G 100%</span></div>
+                  ${s.mock}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.check-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.key;
+          checks[k] = !checks[k];
+          saveChecks();
+          renderGuide();
+        });
+      });
+    }
+
+    renderPicker();
+    renderGuide();
+  </script>
+</body>
+</html>
