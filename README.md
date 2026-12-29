@@ -15,7 +15,8 @@
 - **Bloqueio por DDD (Brasil)** — Todos os 67 DDDs organizados por região (Sudeste, Sul, Nordeste, Centro-Oeste e Norte), com busca, seleção rápida por região e adição manual.
 - **Bloqueio Internacional / DDI** — Bloqueie todas as chamadas de fora do Brasil (`+55`) ou escolha países/DDIs específicos.
 - **Filtro de Desconhecidos e Privados** — Bloqueia números desconhecidos e privados automaticamente, mantendo **contatos salvos na agenda protegidos**.
-- **Prefixos e Padrões** — Bloqueio de `0303` (telemarketing), `0800/4004/3003`, números curtos e regras personalizadas com curingas (`*` e `?`).
+- **Bloqueio de Números Personalizados** — Bloqueie qualquer número exato (ex.: `(11) 98765-4321`), prefixo ou padrão com curingas (`*` e `?`, ex.: `1199*`).
+- **Prefixos e Padrões** — Bloqueio de `0303` (telemarketing), `0800/4004/3003` e números curtos.
 - **Lista Branca (Permitidos)** — Números e prefixos sempre permitidos; números de emergência (`190`, `192`, `193`, `199`, `180`, `181`, `911`, `112`...) nunca são bloqueados.
 - **Testador de Número (Simulador)** — Verifique na hora se qualquer número seria bloqueado ou permitido e qual regra seria acionada.
 - **Histórico Completo** — Pesquisa, filtros por categoria e ações rápidas (*Permitir*, *Copiar*, *Remover*).

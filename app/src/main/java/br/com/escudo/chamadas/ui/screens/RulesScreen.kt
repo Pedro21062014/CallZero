@@ -43,7 +43,7 @@ fun RulesScreen(
         Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 10.dp)) {
             Text("Regras", style = MaterialTheme.typography.headlineLarge)
             Text(
-                "Personalize DDDs, países, prefixos e exceções",
+                "Personalize DDDs, países, números e exceções",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
