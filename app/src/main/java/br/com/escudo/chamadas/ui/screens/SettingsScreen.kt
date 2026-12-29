@@ -358,7 +358,7 @@ fun SettingsScreen(
                     }
                     Spacer(Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("CallZero • v1.0.0", style = MaterialTheme.typography.titleSmall)
+                        Text("CallZero • v1.0.1", style = MaterialTheme.typography.titleSmall)
                         Text(
                             "Criado por Pedro Berbis Freire",
                             style = MaterialTheme.typography.bodyMedium,
